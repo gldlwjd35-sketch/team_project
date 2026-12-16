@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기사 상세보기 - MyNews</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 상단 내비게이션 -->
+  <header class="navbar">
+    <div class="nav-box">
+      <a href="index.html" class="logo">MyNews</a>
+      <nav class="menu">
+        <a href="index.html" class="menu-link">← 목록으로 돌아가기</a>
+        <span id="userName"></span><a href="/?page=admin" id="menuAdmin" class="menu-link" hidden>관리자</a><a href="/" id="menuLogin" class="menu-link">로그아웃</a>
+      </nav>
+    </div>
+  </header>
+
+  <p id="statusText" class="container sub-text" role="status"></p>
+  <main class="container" id="protectedMain" hidden>
+    <!-- 기사 본문이 들어갈 박스 -->
+    <article id="detailBox" class="box"></article>
+
+    <!-- 이전 글 / 다음 글 -->
+    <div id="prevNextBox" class="prev-next-box"></div>
+
+    <!-- 같은 태그를 가진 관련 뉴스 (태그 이름은 표시하지 않음) -->
+    <section class="related-area">
+      <h2>관련 뉴스</h2>
+      <div id="relatedBox" class="related-box"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 MyNews 팀프로젝트 | 메인화면 · 게시판 · 상세보기</p>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="detail.js"></script>
+</body>
+</html>

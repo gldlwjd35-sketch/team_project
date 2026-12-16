@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퍼스널 리포트 포트폴리오</title>
+<meta name="claude:search" content="개인 맞춤 경제뉴스 서비스 '퍼스널 리포트' 팀 프로젝트의 포트폴리오 페이지입니다. 실제 실행 화면, 시스템 구성도, 파트별 유스케이스 다이어그램과 명세, 데이터 모델, 문제 해결 기록을 담았습니다. 남색 띠와 흰 바탕의 기술 문서형 레이아웃으로, 프로젝트 소개서나 개발 포트폴리오에 해당합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE work: 팀 프로젝트를 동료와 면접관에게 보여주는 기술 소개서
+   IDEA 서비스 자체의 화면 언어(남색 상단 바, 흰 카드, 시황 청록)를 그대로 쓴 제품 설명서
+   PICTURE 첫 화면의 실제 홈 화면 캡처, 이어서 구성도와 파트별 유스케이스 다이어그램
+   COLOUR 흰 바탕, 남색 #13203b 띠, 청록 #0f766e 보조, 빨강 #d93a3a는 핵심 수치에만
+   TYPE Pretendard 800 제목 + Pretendard 본문
+   LAYOUT 노트북: 남색 띠에 제목과 수치, 그 아래 큰 캡처 / 휴대폰: 제목, 캡처, 수치 순서로 쌓음 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1322);--soft:light-dark(#f4f6f9,#131b2e);--ink:light-dark(#111827,#e8ecf3);--muted:light-dark(#5b6472,#9aa4b5);--line:light-dark(#e3e7ee,#25304a);--navy:#13203b;--navy-ink:#ffffff;--teal:light-dark(#0f766e,#3cc2b2);--red:light-dark(#d93a3a,#ff6b6b);--card:light-dark(#ffffff,#162036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;letter-spacing:-.01em;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:5;background:var(--navy);color:var(--navy-ink);border-bottom:1px solid #ffffff1f}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);height:56px}
+.mark{display:inline-flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.mark i{width:26px;height:26px;border-radius:7px;background:#fff;color:var(--navy);display:grid;place-items:center;font-style:normal;font-size:13px}
+.scroll{overflow-x:auto}
+.links{display:flex;gap:4px;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:14px;color:#ffffffb3;padding:6px 10px;border-radius:6px}
+.links a:hover{color:#fff;background:#ffffff14}
+.hero{background:var(--navy);color:var(--navy-ink);padding-bottom:0}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1.05}
+.lede{font-size:clamp(17px,1.6vw,20px);color:#ffffffcc;max-width:38em;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:#ffffff22;border:1px solid #ffffff22;border-radius:12px;overflow:hidden;margin-top:32px}
+.facts div{background:var(--navy);padding:16px 18px}
+.facts b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts span{font-size:14px;color:#ffffffb3}
+.shot{margin:40px 0 0;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -1px 0 #ffffff33,0 30px 60px #0006;background:#fff}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#e9edf3;border-bottom:1px solid #d5dbe4}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c3cad6}
+.bar span{margin-left:10px;font-size:12px;color:#5b6472;background:#fff;border-radius:6px;padding:2px 10px}
+.shot img,.slide img{display:block;width:100%;height:auto}
+.lead{max-width:44em;color:var(--muted);margin-top:10px;font-size:17px}
+.soft{background:var(--soft)}
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-top:28px}
+.slide{flex:0 0 min(860px,88%);scroll-snap-align:start;margin:0}
+.slide .frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.slide figcaption{margin-top:12px}
+.slide figcaption b{display:block;font-size:17px}
+.slide figcaption span{color:var(--muted);font-size:15px}
+.galnav{display:flex;gap:8px;align-items:center;margin-top:8px}
+.btn{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-weight:700;cursor:pointer;padding:0 16px}
+.btn:hover{border-color:var(--muted)}
+.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.diagram{margin:28px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px}
+.diagram svg{display:block;color:var(--ink)}
+.diagram svg text{font-family:inherit;fill:currentColor}
+figcaption.cap{color:var(--muted);font-size:14px;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:28px}
+.cols h3{margin-bottom:6px}
+.cols p,.cols li{color:var(--muted);font-size:15px}
+.cols ul{margin:0;padding-left:18px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:28px}
+.parts a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card)}
+.parts a:hover{border-color:var(--navy)}
+.parts b{display:block;font-size:16px}
+.parts span{color:var(--muted);font-size:14px}
+.part{padding-top:44px;margin-top:44px;border-top:1px solid var(--line)}
+.part:first-of-type{border-top:0;margin-top:20px}
+.tagline{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+.part .lead{margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-top:1px solid var(--line);vertical-align:top}
+td code,.api code{font-size:13px;background:var(--soft);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.id{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl{margin-top:20px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow-x:auto}
+.tbl tr:first-child td{border-top:0}
+.fix td:first-child{font-weight:700}
+.foot{background:var(--navy);color:#ffffffb3;font-size:14px}
+.foot b{color:#fff}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;white-space:normal;color:var(--muted);font-size:12px}.stack td:empty{display:none}.stack tr+tr{border-top:1px solid var(--line)}.links{display:none}.hero .shot{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.gal{scroll-behavior:auto}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<nav class="nav"><div class="wrap">
+  <span class="mark"><i>P</i>퍼스널 리포트</span>
+  <div class="links scroll">
+    <a href="#screens">화면</a><a href="#system">시스템 구성</a><a href="#usecases">유스케이스</a><a href="#data">데이터 모델</a><a href="#fixes">문제 해결</a><a href="#stack">기술 스택</a>
+  </div>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+  <h1>퍼스널 리포트</h1>
+  <p class="lede">관심 업종 하나를 고르면 그 업종 기사와 시황 기사만 모아 보여 주는 개인 맞춤 경제뉴스 서비스입니다. 기사는 언론사 RSS에서 직접 수집하고, 로컬 LLM이 업종 태그를 붙입니다.</p>
+  <div class="facts">
+    <div><b>24개</b><span>기사 분류 태그 (업종 22 + 시황 + 기타)</span></div>
+    <div><b>2,876</b><span>업종을 매핑한 국내 상장 종목</span></div>
+    <div><b>약 0.5초</b><span>기사 1건 태그 분류 (제목 기반)</span></div>
+    <div><b>4개</b><span>Docker 컨테이너로 로컬 배포</span></div>
+  </div>
+  <figure class="shot">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8081</span></div>
+    <img src="shots/home.png" alt="홈 화면: 왼쪽에 관심종목과 광고, 오른쪽에 반도체 업종과 시황 기사 목록" width="1360" height="860">
+  </figure>
+</div></header>
+
+<section class="band" id="screens"><div class="wrap">
+  <h2>로그인부터 요약까지, 실제 실행 화면</h2>
+  <p class="lead">2026년 12월 10일 로컬 Docker 환경에서 캡처한 화면입니다. 좌우로 넘겨 볼 수 있습니다.</p>
+  <div class="gal" id="gal" tabindex="0" aria-label="실행 화면 모음"></div>
+  <div class="galnav"><button class="btn" id="prev" type="button" aria-label="이전 화면">←</button><button class="btn" id="next" type="button" aria-label="다음 화면">→</button><span class="count" id="gcount"></span></div>
+</div></section>
+
+<section class="band soft" id="system"><div class="wrap">
+  <h2>컨테이너 4개가 수집, 분류, 화면을 나눠 맡습니다</h2>
+  <p class="lead">사용자 PC 한 대에서 <code>docker compose up</code>으로 전부 뜹니다. 외부로 나가는 요청은 언론사 RSS, 네이버 금융 시세, KRX 종목 목록 세 곳뿐입니다.</p>
+  <figure class="diagram"><div class="scroll" id="arch"></div>
+    <figcaption class="cap">로그인하면 백엔드가 RSS를 읽고, 기사 본문을 가져와 Ollama로 태그를 붙여 MariaDB에 저장합니다. 종목 목록 CSV는 서버에서 따로 실행하는 스크립트가 만듭니다.</figcaption></figure>
+  <div class="cols">
+    <div><h3>수집은 로그인할 때</h3><p>로그인하면 수집이 시작되고, 그동안 관심 업종 광고와 진행 막대를 보여 줍니다. 이미 저장된 기사는 URL로 걸러 새 기사만 처리합니다.</p></div>
+    <div><h3>본문은 class로, 실패하면 LLM으로</h3><p>언론사별 본문 영역 class(동아일보 <code>news_view</code>, 매일경제 <code>news_cnt_detail_wrap</code>)로 먼저 찾고, 페이지 구조가 바뀌어 못 찾으면 LLM이 본문을 골라냅니다.</p></div>
+    <div><h3>분류는 제목만으로</h3><p>GTX 1060 3GB에서 돌아가도록 2.4B 한국어 모델(exaone3.5)을 쓰고, 속도를 위해 제목만 넣습니다. 시황과 금융의 기준은 프롬프트에 예시로 적었습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="usecases"><div class="wrap">
+  <h2>여섯 파트, 유스케이스 22개</h2>
+  <p class="lead">구현된 기능을 파트별로 나누고, 파트마다 액터와 외부 시스템을 포함한 유스케이스 다이어그램과 명세를 붙였습니다. 관리자는 일반 사용자의 기능을 모두 쓸 수 있습니다.</p>
+  <div class="parts" id="partnav"></div>
+  <div id="partlist"></div>
+</div></section>
+
+<section class="band soft" id="data"><div class="wrap">
+  <h2>테이블 4개, 모두 태그 코드로 이어집니다</h2>
+  <p class="lead">사용자의 관심 업종, 기사의 분류, 관심종목의 업종이 모두 <code>tags.code</code>를 가리킵니다. 그래서 피드는 태그 코드 하나로 기사를 고를 수 있습니다.</p>
+  <figure class="diagram"><div class="scroll" id="erd"></div>
+    <figcaption class="cap">PK는 굵게, FK는 화살표로 표시했습니다. 관심종목은 사용자당 최대 5개이고, 사용자를 지우면 함께 지워집니다.</figcaption></figure>
+</div></section>
+
+<section class="band" id="fixes"><div class="wrap">
+  <h2>막혔던 문제와 해결</h2>
+  <p class="lead">개발하면서 실제로 부딪힌 문제를 원인과 해결 순서로 정리했습니다.</p>
+  <div class="tbl"><table class="stack fix"><thead><tr><th>문제</th><th>원인</th><th>해결</th></tr></thead><tbody id="fixrows"></tbody></table></div>
+</div></section>
+
+<section class="band soft" id="stack"><div class="wrap">
+  <h2>기술 스택과 남은 과제</h2>
+  <div class="cols">
+    <div><h3>백엔드</h3><ul><li>Python 3.11, FastAPI, Uvicorn</li><li>세션 쿠키 로그인 (Starlette SessionMiddleware)</li><li>BeautifulSoup4 + lxml로 RSS와 본문 수집</li><li>pandas, FinanceDataReader로 종목 CSV 생성</li><li>PyMySQL로 MariaDB 11.4 접속</li></ul></div>
+    <div><h3>AI · 프론트엔드 · 배포</h3><ul><li>Ollama + exaone3.5:2.4b (OpenAI 호환 API, JSON 응답)</li><li>React 18, Vite 5, nginx</li><li>Pretendard 글꼴, 단일 CSS 디자인 토큰</li><li>Docker Compose: db, ollama, backend, frontend</li></ul></div>
+    <div><h3>남은 과제</h3><ul><li>제목만으로는 단서가 적은 기사의 오분류 (예: 환율 고시표, 보험사 보안 사고)</li><li>업종별 기사 수 편차: 일부 업종은 기사가 거의 없음</li><li>RSS가 최신 50개만 제공해 로그인 간격이 길면 기사를 놓칠 수 있음</li><li>데모용이라 비밀번호를 암호화하지 않음</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <p><b>퍼스널 리포트</b> · 로컬 PC에서만 실행하는 데모입니다. 화면 캡처의 비밀번호 칸은 흐리게 처리했습니다.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const shots=[
+ ['login.png','로그인','회원가입과 로그인을 한 화면에서 전환합니다. 로그인 상태는 세션 쿠키로 유지합니다.'],
+ ['picker.png','관심 업종 선택','관심 업종이 없으면 로그인 직후 22개 업종 중 하나를 고릅니다. 시황과 기타는 고를 수 없습니다.'],
+ ['loading.png','기사 수집 중 광고','수집하는 동안 관심 업종 광고와 처리 개수를 보여 줍니다. 기다리지 않고 바로 넘어갈 수도 있습니다.'],
+ ['home.png','맞춤 피드','관심 업종과 시황 기사를 최신순으로 최대 30개, 기타 기사는 1개만 섞어 보여 줍니다.'],
+ ['hot.png','출퇴근 핫이슈','최근 24시간 기사 중 본문이 짧은 순서로 5개. 출퇴근 시간(6~9시, 18~21시)을 안내합니다.'],
+ ['detail.png','상세보기와 AI 요약','본문 전체를 보여 주고, 버튼을 누르면 LLM이 3줄 요약을 만들어 저장합니다.'],
+ ['admin.png','관리자 페이지','관리자는 사용자를 추가, 수정, 삭제하고 관리자 권한을 줄 수 있습니다.']
+];
+const gal=document.getElementById('gal');
+gal.innerHTML=shots.map(([f,t,d])=>`<figure class="slide"><div class="frame"><img src="shots/${f}" alt="${esc(t)} 화면" width="1360" height="860" loading="lazy"></div><figcaption><b>${esc(t)}</b><span>${esc(d)}</span></figcaption></figure>`).join('');
+const slides=[...gal.children];let cur=0;
+const gcount=document.getElementById('gcount');
+const show=i=>{cur=Math.max(0,Math.min(slides.length-1,i));gal.scrollTo({left:slides[cur].offsetLeft-gal.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});gcount.textContent=`${cur+1} / ${slides.length}`};
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();show(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1)}});
+gal.addEventListener('scroll',()=>{const x=gal.scrollLeft;let best=0;slides.forEach((s,i)=>{if(Math.abs(s.offsetLeft-gal.offsetLeft-x)<Math.abs(slides[best].offsetLeft-gal.offsetLeft-x))best=i});cur=best;gcount.textContent=`${cur+1} / ${slides.length}`},{passive:true});
+gcount.textContent=`1 / ${slides.length}`;
+
+const defs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--teal)"/></marker></defs>`;
+const halo='paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round';
+
+/* 시스템 구성도 */
+{
+const box=(x,y,w,h,t,s,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill||'var(--card)'}" stroke="currentColor" stroke-width="1.5"/><text x="${x+w/2}" y="${y+(s?h/2-3:h/2+5)}" text-anchor="middle" font-size="15" font-weight="700">${t}</text>${s?`<text x="${x+w/2}" y="${y+h/2+15}" text-anchor="middle" font-size="12" opacity=".7">${s}</text>`:''}`;
+const ar=(x1,y1,x2,y2,l,lx,ly)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>${l?`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="12" style="${halo}">${l}</text>`:''}`;
+document.getElementById('arch').innerHTML=`<svg width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-label="브라우저가 frontend를 거쳐 backend를 부르고, backend는 MariaDB, Ollama, 언론사 RSS, 네이버 금융과 통신한다">${defs}
+<rect x="180" y="24" width="620" height="380" rx="14" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="198" y="50" font-size="13" font-weight="700" style="fill:var(--teal)">Docker Compose · 로컬 PC</text>
+${box(20,175,130,64,'브라우저','React 화면')}
+${box(205,175,150,64,'frontend','nginx :8081')}
+${box(410,160,190,96,'backend','FastAPI · 수집 · 분류')}
+${box(410,320,190,56,'db','MariaDB 11.4')}
+${box(645,320,135,56,'ollama','exaone3.5 2.4B')}
+${box(840,52,150,64,'언론사 RSS','동아일보 · 매일경제')}
+${box(840,168,150,64,'네이버 금융','실시간 시세')}
+${box(840,300,150,64,'KRX 종목 목록','FinanceDataReader')}
+${ar(150,207,203,207,'HTTP',176,197)}
+${ar(355,207,408,207,'/api',382,197)}
+${ar(505,256,505,318,'SQL',527,292)}
+${ar(580,256,690,318,'태그 분류 · 요약',622,306)}
+${ar(600,180,838,90,'RSS · 본문 수집',716,124)}
+${ar(600,212,838,200,'시세 조회',718,198)}
+${ar(838,330,602,244,'종목 CSV 생성 (수동)',728,276)}
+</svg>`;
+}
+
+/* 파트별 유스케이스 */
+const parts=[
+ {id:'p1',name:'회원 · 관심 업종',point:'로그인 직후 관심 업종을 정해야 맞춤 피드가 시작됩니다',actors:['사용자'],ext:[],uc:[
+  ['UC-01','회원가입','사용자','아이디·비밀번호 입력 → 중복 확인 → 계정 생성',[],'POST /api/signup'],
+  ['UC-02','로그인','사용자','아이디·비밀번호 확인 → 세션에 사용자 id 저장 → 관심 업종이 없으면 UC-04, 있으면 UC-05 시작','','POST /api/login'],
+  ['UC-03','로그아웃','사용자','세션 삭제 → 로그인 화면',[],'POST /api/logout'],
+  ['UC-04','관심 업종 선택 · 변경','사용자','22개 업종 목록 표시 → 하나 선택 → 저장. 시황·기타는 목록에서 빠지고 서버도 거부',[],'GET /api/tags/interests, PUT /api/me/interest']]},
+ {id:'p2',name:'뉴스 수집 · 분류',point:'로그인이 수집을 깨우고, 본문과 태그는 시스템이 채웁니다',actors:['사용자'],ext:['언론사 RSS','Ollama LLM'],uc:[
+  ['UC-05','기사 수집','사용자','RSS 읽기 → DB에 없는 URL만 고름 → 기사 페이지에서 본문 수집 → 저장','언론사 RSS','POST /api/crawl/start · crawler.py'],
+  ['UC-06','LLM 본문 추출','사용자','지정 class로 본문을 못 찾으면 페이지 글을 LLM에 넣어 본문만 돌려받음 (UC-05 확장)','Ollama LLM','llm.py llm_crawling'],
+  ['UC-07','제목으로 태그 분류','사용자','제목을 LLM에 넣어 24개 태그 중 하나를 JSON으로 받음. 이상한 답이면 기타 (UC-05 포함)','Ollama LLM','llm.py classify_article'],
+  ['UC-08','수집 진행 상황 보기','사용자','2초마다 처리 개수 확인 → 진행 막대 표시 → 끝나면 홈으로',[],'GET /api/crawl/status']]},
+ {id:'p3',name:'맞춤 뉴스',point:'관심 업종과 시황을 섞어, 짧은 기사는 출퇴근용으로 따로 뽑습니다',actors:['사용자'],ext:['Ollama LLM'],uc:[
+  ['UC-09','맞춤 피드 보기','사용자','관심 업종 + 시황 기사 최신순 최대 30개, 기타 1개 추가',[],'GET /api/articles/feed'],
+  ['UC-10','출퇴근 핫이슈 보기','사용자','최근 24시간, 본문 200자 이상 기사를 본문이 짧은 순으로 5개. 버튼으로 열고 닫음',[],'GET /api/articles/hot'],
+  ['UC-11','기사 상세보기','사용자','태그, 언론사, 시간, 글자 수, 본문 전체, 원문 링크',[],'GET /api/articles/{id}'],
+  ['UC-12','AI 3줄 요약','사용자','버튼 클릭 → 저장된 요약이 있으면 그대로, 없으면 LLM으로 만들어 저장','Ollama LLM','POST /api/articles/{id}/summary']]},
+ {id:'p4',name:'관심종목 · 시세',point:'종목을 검색해 5개까지 담고, 시세는 새로고침할 때 받아옵니다',actors:['사용자','운영자'],ext:['네이버 금융','KRX 종목 목록'],uc:[
+  ['UC-13','종목 검색','사용자','이름이나 코드로 검색 → 정확히 일치, 검색어로 시작, 짧은 이름 순 정렬',[],'GET /api/stocks/search'],
+  ['UC-14','관심종목 등록','사용자','검색 결과에서 선택 → 등록 (최대 5개, 중복 불가)',[],'POST /api/my-stocks'],
+  ['UC-15','관심종목 삭제','사용자','목록의 × 버튼 → 삭제',[],'DELETE /api/my-stocks/{code}'],
+  ['UC-16','시세 새로고침','사용자','관심종목마다 현재가, 등락률 조회 → ▲▼ 색으로 표시','네이버 금융','GET /api/my-stocks'],
+  ['UC-17','종목 목록 CSV 생성','운영자','KRX 종목과 업종을 받아 업종 그룹으로 매핑 → stocks.csv 덮어쓰기. 우선주는 보통주 업종 사용','KRX 종목 목록','make_stock_csv.py (서버에서 실행)']]},
+ {id:'p5',name:'광고',point:'광고는 관심 업종을 따라가고, 이미지를 넣으면 바로 바뀝니다',actors:['사용자'],ext:[],uc:[
+  ['UC-18','관심 업종 광고 보기','사용자','수집 화면과 관심종목 아래에 표시. ads 폴더에 태그 코드 이름의 이미지가 있으면 이미지, 없으면 글자',[],'GET /api/ads/me']]},
+ {id:'p6',name:'관리자',point:'관리자는 모든 기능에 더해 사용자 계정을 관리합니다',actors:['관리자'],ext:[],uc:[
+  ['UC-19','사용자 목록 보기','관리자','번호, 아이디, 비밀번호, 권한, 관심 업종 표시',[],'GET /api/admin/users'],
+  ['UC-20','사용자 추가','관리자','아이디, 비밀번호, 관리자 여부 입력 → 추가',[],'POST /api/admin/users'],
+  ['UC-21','사용자 수정','관리자','아이디, 비밀번호, 관리자 권한 변경 → 저장',[],'PUT /api/admin/users/{id}'],
+  ['UC-22','사용자 삭제','관리자','확인 후 삭제. 지금 로그인한 계정은 삭제 불가',[],'DELETE /api/admin/users/{id}']]}
+];
+
+const figure=(cx,cy,label)=>`<g stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="${cx}" cy="${cy-30}" r="10"/><line x1="${cx}" y1="${cy-20}" x2="${cx}" y2="${cy+8}"/><line x1="${cx-16}" y1="${cy-10}" x2="${cx+16}" y2="${cy-10}"/><line x1="${cx}" y1="${cy+8}" x2="${cx-12}" y2="${cy+28}"/><line x1="${cx}" y1="${cy+8}" x2="${cx+12}" y2="${cy+28}"/></g><text x="${cx}" y="${cy+48}" text-anchor="middle" font-size="14" font-weight="700">${esc(label)}</text>`;
+function ucSvg(p){
+ const W=860,gap=58,top=34,n=p.uc.length,H=Math.max(top*2+n*gap,210);
+ const ox=430,rx=150,ry=22,ys=p.uc.map((u,i)=>top+gap/2+i*gap+(H-top*2-n*gap)/2);
+ const ay=p.actors.map((a,i)=>H/2+(i-(p.actors.length-1)/2)*Math.min(130,H/p.actors.length));
+ const ex=p.ext.map((e,i)=>H/2+(i-(p.ext.length-1)/2)*Math.min(110,H/Math.max(1,p.ext.length)));
+ let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.name)} 유스케이스 다이어그램">`;
+ s+=`<rect x="200" y="8" width="460" height="${H-16}" rx="12" fill="none" stroke="currentColor" stroke-opacity=".35"/><text x="214" y="28" font-size="12" opacity=".7">${esc(p.name)}</text>`;
+ p.uc.forEach((u,i)=>{const ai=p.actors.indexOf(u[2]);s+=`<line x1="${86}" y1="${ay[ai]-6}" x2="${ox-rx}" y2="${ys[i]}" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/>`;
+  if(u[4]&&u[4].length){const ei=p.ext.indexOf(u[4]);if(ei>-1)s+=`<line x1="${ox+rx}" y1="${ys[i]}" x2="${700}" y2="${ex[ei]}" stroke="var(--teal)" stroke-width="1.2" stroke-dasharray="4 4"/>`}});
+ p.uc.forEach((u,i)=>{s+=`<ellipse cx="${ox}" cy="${ys[i]}" rx="${rx}" ry="${ry}" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><text x="${ox}" y="${ys[i]+5}" text-anchor="middle" font-size="14"><tspan font-weight="700">${u[0]}</tspan> ${esc(u[1])}</text>`});
+ p.actors.forEach((a,i)=>{s+=figure(64,ay[i],a)});
+ p.ext.forEach((e,i)=>{s+=`<rect x="700" y="${ex[i]-26}" width="148" height="52" rx="6" fill="var(--card)" stroke="var(--teal)" stroke-width="1.5"/><text x="774" y="${ex[i]-6}" text-anchor="middle" font-size="11" style="fill:var(--teal)">«외부 시스템»</text><text x="774" y="${ex[i]+13}" text-anchor="middle" font-size="14" font-weight="700">${esc(e)}</text>`});
+ return s+'</svg>';
+}
+document.getElementById('partnav').innerHTML=parts.map((p,i)=>`<a href="#${p.id}"><b>${i+1}. ${esc(p.name)}</b><span>유스케이스 ${p.uc.length}개 · ${p.uc[0][0]}${p.uc.length>1?'~'+p.uc[p.uc.length-1][0].slice(3):''}</span></a>`).join('');
+document.getElementById('partlist').innerHTML=parts.map((p,i)=>`<article class="part" id="${p.id}">
+ <span class="tagline">파트 ${i+1} · ${esc(p.name)}</span><h3 style="font-size:clamp(20px,2.2vw,26px)">${esc(p.point)}</h3>
+ <figure class="diagram"><div class="scroll">${ucSvg(p)}</div><figcaption class="cap">액터: ${p.actors.map(esc).join(', ')}${p.ext.length?' · 외부 시스템(청록 점선): '+p.ext.map(esc).join(', '):''}</figcaption></figure>
+ <div class="tbl"><table class="stack"><thead><tr><th>ID</th><th>유스케이스</th><th>액터</th><th>기본 흐름</th><th>구현</th></tr></thead><tbody>${p.uc.map(u=>`<tr><td class="id">${u[0]}</td><td><b>${esc(u[1])}</b></td><td>${esc(u[2])}</td><td>${esc(u[3])}</td><td class="api">${u[5].split(/, | · /).map(x=>`<code>${esc(x)}</code>`).join(' ')}</td></tr>`).join('')}</tbody></table></div>
+</article>`).join('');
+
+/* ERD */
+{
+const tables=[
+ ['tags',40,40,[['code','PK'],['name'],['category']]],
+ ['users',330,40,[['id','PK'],['username','UQ'],['password'],['is_admin'],['interest_tag','FK'],['created_at']]],
+ ['articles',40,250,[['id','PK'],['source'],['title'],['url','UQ'],['body'],['body_length'],['tag_code','FK'],['summary'],['published_at']]],
+ ['user_stocks',620,40,[['id','PK'],['user_id','FK'],['stock_code'],['stock_name'],['tag_code','FK'],['created_at']]]
+];
+const RW=24,TW=200;
+let s=`<svg width="880" height="500" viewBox="0 0 880 500" role="img" aria-label="tags, users, articles, user_stocks 네 테이블과 외래키 관계">${defs}`;
+const pos={};
+tables.forEach(([n,x,y,cols])=>{pos[n]={x,y,h:34+cols.length*RW};
+ s+=`<rect x="${x}" y="${y}" width="${TW}" height="${34+cols.length*RW}" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><rect x="${x}" y="${y}" width="${TW}" height="32" rx="8" fill="var(--navy)"/><rect x="${x}" y="${y+20}" width="${TW}" height="12" fill="var(--navy)"/><text x="${x+14}" y="${y+21}" font-size="14" font-weight="700" style="fill:#fff">${n}</text>`;
+ cols.forEach(([c,k],i)=>{const cy=y+52+i*RW;s+=`<text x="${x+14}" y="${cy}" font-size="13" ${k==='PK'?'font-weight="700"':''}>${c}</text>${k?`<text x="${x+TW-12}" y="${cy}" text-anchor="end" font-size="11" style="fill:${k==='FK'?'var(--teal)':'currentColor'}" opacity="${k==='FK'?1:.6}">${k}</text>`:''}`})});
+const rel=(x1,y1,x2,y2,l,lx,ly)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="var(--teal)" stroke-width="1.5" fill="none" marker-end="url(#aht)"/><text x="${lx}" y="${ly}" font-size="12" text-anchor="middle" style="${halo}">${l}</text>`;
+s+=rel(330,184,242,100,'관심 업종',290,128);
+s+=rel(140,248,140,148,'기사 태그',180,204);
+s+=rel(620,112,532,72,'사용자 1 : N',576,56);
+s+=`<path d="M720 220 L720 470 L262 470 L262 118 L244 118" stroke="var(--teal)" stroke-width="1.5" fill="none" marker-end="url(#aht)"/><text x="490" y="464" font-size="12" text-anchor="middle" style="${halo}">종목 업종</text>`;
+document.getElementById('erd').innerHTML=s+'</svg>';
+}
+
+/* 문제 해결 */
+const fixes=[
+ ['삼성전자가 검색되지 않음','종목 업종을 FinanceDataReader의 Sector 칸에서 읽었는데, 이 칸은 코스닥 소속부라 코스피 종목이 통째로 빠지고 전부 기타가 됨','실제 업종이 든 Industry 칸으로 바꾸고 매핑표에 빠진 업종 21개 추가, 우선주는 보통주 업종 사용 → 2,876개 종목 모두 업종 매핑'],
+ ['종목 목록을 받을 때 404','KRX 최신 거래일 날짜의 캐시 CSV가 아직 올라오지 않음','최근 30일 캐시로 거슬러 올라가며 받도록 대체 경로 추가'],
+ ['기사가 수집되지 않음','본문 class가 두 언론사끼리 바뀌어 적혀 있었고, LLM 모델도 컨테이너에 받아져 있지 않았음','실제 페이지를 열어 class를 바로잡고 모델 내려받기 → 본문을 BeautifulSoup으로 바로 추출'],
+ ['기사가 없을 때 피드 오류','결과가 없으면 PyMySQL이 빈 리스트가 아니라 빈 튜플을 돌려줘 정렬에서 실패','DB 함수가 항상 리스트를 돌려주게 수정'],
+ ['시황 기사가 금융으로 분류됨','1B 모델이 본문까지 읽으며 금리·증시 기사를 금융으로 판단','2.4B 모델로 되돌리고 제목만 분류, 프롬프트에 시황과 금융 기준과 예시 추가 → 시황 0건에서 28건 (기사 100건 기준)'],
+ ['컨테이너가 뜨지 않음','실습용 MariaDB와 React 컨테이너가 3307, 8080 포트를 이미 사용','DB 포트 공개를 없애고 화면 포트를 8081로 변경']
+];
+document.getElementById('fixrows').innerHTML=fixes.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>

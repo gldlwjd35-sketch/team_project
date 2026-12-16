@@ -1,0 +1,330 @@
+[
+  {
+    "id": "politics_01",
+    "category": "politics",
+    "title": "정치 뉴스 브리핑",
+    "tags": [
+      "정치",
+      "국회",
+      "정책",
+      "입법",
+      "외교"
+    ],
+    "file": "politics/politics_01.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "politics_02",
+    "category": "politics",
+    "title": "당신의 한 표",
+    "tags": [
+      "투표",
+      "선거",
+      "정치",
+      "시민참여"
+    ],
+    "file": "politics/politics_02.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "politics_03",
+    "category": "politics",
+    "title": "정책 토론회",
+    "tags": [
+      "정책",
+      "토론",
+      "국회",
+      "입법"
+    ],
+    "file": "politics/politics_03.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "politics_04",
+    "category": "politics",
+    "title": "지역의 변화",
+    "tags": [
+      "지역",
+      "지방자치",
+      "정책",
+      "교통",
+      "주민"
+    ],
+    "file": "politics/politics_04.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "politics_05",
+    "category": "politics",
+    "title": "청년과 정치",
+    "tags": [
+      "청년",
+      "정치",
+      "시민참여",
+      "민주주의"
+    ],
+    "file": "politics/politics_05.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "society_01",
+    "category": "society",
+    "title": "함께 만드는 안전한 사회",
+    "tags": [
+      "사회",
+      "안전",
+      "교통",
+      "복지"
+    ],
+    "file": "society/society_01.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "society_02",
+    "category": "society",
+    "title": "나눔의 하루",
+    "tags": [
+      "봉사",
+      "기부",
+      "복지",
+      "나눔"
+    ],
+    "file": "society/society_02.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "society_03",
+    "category": "society",
+    "title": "모두의 교육",
+    "tags": [
+      "교육",
+      "학교",
+      "평생학습",
+      "education"
+    ],
+    "file": "society/society_03.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "society_04",
+    "category": "society",
+    "title": "보이스피싱 주의",
+    "tags": [
+      "보이스피싱",
+      "범죄",
+      "사기",
+      "보안"
+    ],
+    "file": "society/society_04.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "society_05",
+    "category": "society",
+    "title": "깨끗한 우리 동네",
+    "tags": [
+      "환경",
+      "재활용",
+      "쓰레기",
+      "분리배출"
+    ],
+    "file": "society/society_05.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "culture_01",
+    "category": "culture",
+    "title": "영화로 만나는 새로운 세상",
+    "tags": [
+      "영화",
+      "독립영화",
+      "상영",
+      "미디어",
+      "media_entertainment"
+    ],
+    "file": "culture/culture_01.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "culture_02",
+    "category": "culture",
+    "title": "뮤직 페스티벌",
+    "tags": [
+      "음악",
+      "공연",
+      "콘서트",
+      "축제",
+      "K-컬처",
+      "media_entertainment"
+    ],
+    "file": "culture/culture_02.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "culture_03",
+    "category": "culture",
+    "title": "일상 속 현대미술",
+    "tags": [
+      "미술",
+      "전시",
+      "예술",
+      "갤러리"
+    ],
+    "file": "culture/culture_03.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "culture_04",
+    "category": "culture",
+    "title": "우리지역 문화축제",
+    "tags": [
+      "축제",
+      "문화",
+      "지역",
+      "체험",
+      "여행",
+      "travel_leisure"
+    ],
+    "file": "culture/culture_04.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "culture_05",
+    "category": "culture",
+    "title": "한국의 전통문화와 공예",
+    "tags": [
+      "전통문화",
+      "공예",
+      "전통",
+      "한옥",
+      "문화"
+    ],
+    "file": "culture/culture_05.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "economy_01",
+    "category": "economy",
+    "title": "오늘의 경제 브리핑",
+    "tags": [
+      "경제",
+      "금리",
+      "환율",
+      "주식",
+      "시황",
+      "market_overview",
+      "반도체",
+      "semiconductor",
+      "AI",
+      "software_telecom",
+      "electronics",
+      "산업",
+      "무역",
+      "chemical",
+      "machinery",
+      "ship_aero_defense",
+      "steel_metal",
+      "transport_logistics",
+      "etc",
+      "construction_realestate"
+    ],
+    "file": "economy/economy_01.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "economy_02",
+    "category": "economy",
+    "title": "금융의 첫걸음",
+    "tags": [
+      "금융",
+      "투자",
+      "금리",
+      "자산관리",
+      "저축",
+      "finance",
+      "bio_healthcare",
+      "제약",
+      "바이오",
+      "의료",
+      "부동산"
+    ],
+    "file": "economy/economy_02.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "economy_03",
+    "category": "economy",
+    "title": "친환경 산업의 미래",
+    "tags": [
+      "친환경",
+      "전기차",
+      "자동차",
+      "배터리",
+      "에너지",
+      "automobile",
+      "battery_electric",
+      "energy_environment"
+    ],
+    "file": "economy/economy_03.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "economy_04",
+    "category": "economy",
+    "title": "우리 동네 경제를 살리는 힘",
+    "tags": [
+      "소상공인",
+      "소비",
+      "유통",
+      "시장",
+      "retail_wholesale",
+      "food_beverage",
+      "paper_wood_consumer",
+      "textile_fashion",
+      "생활용품",
+      "패션"
+    ],
+    "file": "economy/economy_04.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  },
+  {
+    "id": "economy_05",
+    "category": "economy",
+    "title": "당신의 아이디어가 미래를 만듭니다",
+    "tags": [
+      "창업",
+      "스타트업",
+      "기업",
+      "취업",
+      "사업",
+      "business_service",
+      "education",
+      "media_entertainment",
+      "travel_leisure",
+      "교육",
+      "서비스"
+    ],
+    "file": "economy/economy_05.png",
+    "source": "프로젝트용 AI 생성 예시 광고",
+    "license": "훈련·시연용 생성 이미지"
+  }
+]

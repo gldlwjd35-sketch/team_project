@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyNews</title>
+  <!-- [노선도] 메인화면은 노선도(metro.html). 목록 화면은 노선도의 "목록으로 보기"(?view=list)로 들어올 때만 보여 줌 -->
+  <script>
+    try {
+      if (location.search.indexOf("view=list") !== -1) sessionStorage.setItem("listView", "1");
+      if (sessionStorage.getItem("listView") !== "1") location.replace("metro.html");
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 1. 상단 내비게이션 & 메뉴 -->
+  <header class="navbar">
+    <div class="nav-box">
+      <a href="index.html" class="logo">MyNews</a>
+
+      <button id="mobileMenu" class="btn-gray mobile-menu" type="button" aria-expanded="false">☰ 메뉴</button>
+      <nav class="menu" id="mainMenu">
+        <a href="#" id="menuAll" class="menu-link active">전체 뉴스</a>
+        <a href="#" id="menuRecommend" class="menu-link">맞춤 추천 (10개)</a>
+        <!-- 1번 담당자(로그인/관리자) 페이지 연결 자리 -->
+        <a href="#" id="menuScraps" class="menu-link">북마크</a>
+        <a href="metro.html" class="menu-link">🚇 노선도</a> <!-- [노선도] 3번 메인화면 노선도 페이지 -->
+        <span id="userName"></span>
+        <a href="/" id="menuLogin" class="menu-link">로그아웃</a>
+        <a href="/?page=admin" id="menuAdmin" class="menu-link" hidden>관리자</a>
+      </nav>
+    </div>
+  </header>
+
+  <p id="statusText" class="container sub-text" role="status"></p>
+  <main class="container dashboard" id="protectedMain" hidden>
+    <aside class="extra-sidebar">
+      <!-- 관심 태그: 평소에는 고른 태그만 보이고, '태그 선택'을 누르면 전체 태그 버튼이 펼쳐짐 -->
+      <section class="box extra-panel" id="tagPanel">
+        <div class="extra-head"><h2>관심 태그 <span id="tagCount" class="sub-text">0/5</span></h2><button id="tagToggle" class="btn-gray" type="button" aria-expanded="false">태그 선택</button></div>
+        <div id="myTagBox" class="keyword-box"></div>
+        <div id="tagPicker" hidden>
+          <p class="sub-text">최대 5개까지 고를 수 있어요. 누르면 바로 저장됩니다.</p>
+          <div id="tagBox" class="keyword-box"></div>
+          <div class="extra-actions"><button id="tagReset" class="btn-gray" type="button">선택 초기화</button><button id="tagDone" class="btn-blue" type="button">완료</button></div>
+        </div>
+        <p id="tagMessage" class="sub-text" role="status"></p>
+      </section>
+      <section class="box extra-panel">
+        <div class="extra-head"><h2>관심 종목 <span id="stockCount" class="sub-text">0/5</span></h2><button id="stockRefresh" class="btn-gray">새로고침</button></div>
+        <ul id="stockList" class="extra-list"></ul>
+        <form id="stockSearch" class="extra-search"><input id="stockQuery" placeholder="종목명 또는 코드" aria-label="종목 검색" required/><button class="btn-blue">검색</button></form>
+        <div id="stockResults" hidden><select id="stockSelect" aria-label="종목 검색 결과"></select><button id="stockAdd" class="btn-blue">등록</button></div>
+        <p id="stockMessage" class="sub-text" role="status"></p>
+      </section>
+      <section id="sideAd" class="box extra-ad" hidden><div id="sideAdContent"></div><span class="ad-label">광고</span></section>
+      <!-- 오늘(1시간 단위 2개)·내일 날씨 -->
+      <section class="box extra-panel" id="weatherPanel">
+        <div class="extra-head"><h2>날씨 <span id="weatherCity" class="sub-text"></span></h2></div>
+        <div id="weatherNow" class="weather-now"></div>
+        <div id="weatherChart" class="weather-chart"></div>
+        <p class="weather-label">내일 <span id="weatherTomorrowDate"></span></p>
+        <div id="weatherTomorrow" class="weather-tomorrow"></div>
+        <p id="weatherMessage" class="sub-text" role="status"></p>
+      </section>
+      <!-- 별자리 오늘의 운세: 별자리를 고르면 내 정보에 저장되고, '별자리 변경'을 누르면 다시 고를 수 있음 -->
+      <section class="box extra-panel" id="fortunePanel">
+        <div class="extra-head"><h2>오늘의 별자리 운세</h2><button id="zodiacChange" class="link-btn" type="button" aria-expanded="false" hidden>별자리 변경</button></div>
+        <div id="zodiacPicker" hidden>
+          <label for="zodiacSelect" class="sub-text">내 별자리를 골라주세요.</label>
+          <select id="zodiacSelect"></select>
+        </div>
+        <p id="zodiacName" class="fortune-sign" hidden></p>
+        <p id="fortuneText" class="fortune-text"></p>
+        <p id="fortuneMessage" class="sub-text" role="status"></p>
+      </section>
+    </aside>
+    <div class="main-feed">
+      <section id="crawlAd" class="box extra-ad" hidden><div id="crawlAdContent"></div><span class="ad-label">광고</span><h2>새 기사를 모으고 있어요</h2><p class="sub-text">수집 중에도 뉴스를 볼 수 있습니다.</p><button id="crawlSkip" class="btn-gray">기다리지 않고 기사 보기</button></section>
+    <section id="todayPick" class="box" hidden></section>
+    <!-- 출퇴근 핫이슈: 최근 기사 중 금방 읽을 수 있는 짧은 기사 5개 -->
+    <section id="commuteBox" class="box commute" hidden>
+      <div class="commute-head">
+        <div><h2 class="commute-title" id="commuteTitle">출퇴근 핫이슈</h2><p class="commute-sub" id="commuteSub"></p></div>
+        <button id="commuteToggle" class="btn-gray" type="button" aria-expanded="true" aria-controls="commuteList">접기</button>
+      </div>
+      <ol id="commuteList" class="commute-list"></ol>
+    </section>
+    <!-- 2. 큰 카테고리 메뉴 (정치, 사회, 경제, 문화) + 정렬 + 검색 -->
+    <section class="filter-row">
+      <div class="category-box">
+        <button class="cat-btn active" type="button" onclick="changeCategory('전체', this)">전체</button>
+        <button class="cat-btn" type="button" onclick="changeCategory('정치', this)">정치</button>
+        <button class="cat-btn" type="button" onclick="changeCategory('사회', this)">사회</button>
+        <button class="cat-btn" type="button" onclick="changeCategory('경제', this)">경제</button>
+        <button class="cat-btn" type="button" onclick="changeCategory('문화', this)">문화</button>
+      </div>
+
+      <div class="sort-row"><select id="sortMode" aria-label="정렬"><option value="match">맞춤 추천순</option><option value="date">최신순</option><option value="views">조회수순</option></select><button id="viewToggle" class="btn-gray">게시판형</button></div>
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="기사 검색 (예: 금리, 선거)" aria-label="기사 검색" />
+        <button id="searchBtn" class="btn-blue" type="button">검색</button>
+        <button id="searchResetBtn" class="btn-gray" type="button">초기화</button>
+      </div>
+    </section>
+
+    <!-- 4. 뉴스 게시판 목록 -->
+    <section id="newsList" class="news-list"></section>
+
+    <!-- 5. 페이지 이동 버튼 -->
+    <div id="pageBox" class="page-box"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 MyNews 팀프로젝트 | 메인화면 · 게시판 · 상세보기</p>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="weather.js"></script>
+  <script src="extras.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

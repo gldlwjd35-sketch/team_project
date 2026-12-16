@@ -1,0 +1,307 @@
+/* =======================================================
+   🚇 MyNews 노선도 화면 전용 스타일 (metro.html)
+   팀 공통 style.css 다음에 불러오고, 이름이 모두 metro- 로 시작해서 다른 화면과 겹치지 않음
+   ======================================================= */
+
+.metro-body { background: #f4f6f9; }
+.metro-logo-sub { margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: #00a84d; color: #fff; font-size: 13px; vertical-align: middle; }
+.metro-status { max-width: 1400px; margin: 0 auto; padding: 0 20px; color: #b91c1c; font-size: 14px; }
+.metro-status:empty { display: none; }
+
+/* 전체 배치: 노선도가 화면 가득 (왼쪽 패널은 서랍) */
+.metro-layout {
+  max-width: 1800px;
+  margin: 12px auto 40px;
+  padding: 0 20px;
+}
+
+/* ---------- 왼쪽 서랍 (🧭 버튼으로 열고 닫기) ---------- */
+.metro-panel {
+  position: fixed; top: 64px; left: 0; bottom: 0; z-index: 40;
+  width: 370px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 14px; background: #f5f7fb;
+  box-shadow: 8px 0 30px rgba(15, 23, 42, 0.18);
+  transform: translateX(-105%); transition: transform 0.25s;
+}
+.metro-panel.open { transform: translateX(0); }
+.metro-panel-head { position: relative; display: flex; align-items: center; padding: 4px 34px 4px 4px; font-size: 16px; }
+.metro-panel-btn {
+  flex: none; padding: 10px 16px; border: none; border-radius: 999px;
+  background: #111827; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.metro-ad-banner { margin-top: 10px; }
+.metro-card { background: #fff; border: 1px solid #e3e7ee; border-radius: 14px; padding: 16px; }
+.metro-card p { margin: 0; line-height: 1.6; }
+
+.metro-modes { display: flex; gap: 6px; margin-bottom: 14px; }
+.metro-mode {
+  flex: 1; padding: 9px 0; border: 1px solid #d6dbe3; border-radius: 10px;
+  background: #fff; font-weight: 700; cursor: pointer;
+}
+.metro-mode.on { background: #111827; border-color: #111827; color: #fff; }
+
+.metro-trip {
+  display: grid; grid-template-columns: 14px 1fr; align-items: center; gap: 8px 10px;
+  padding: 10px 12px; border: 1px solid #d6dbe3; border-radius: 10px;
+}
+.metro-input { width: 100%; padding: 6px 2px; border: none; border-bottom: 1px solid #eef0f4; font-size: 15px; outline: none; background: transparent; }
+.metro-input:last-child { border-bottom: none; }
+.metro-trip-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 3px solid #00a84d; background: #fff; }
+.metro-trip-dot.end { border-color: #d6336c; }
+
+.metro-time { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.metro-time label { font-size: 14px; font-weight: 700; }
+.metro-time select { padding: 8px; border: 1px solid #d6dbe3; border-radius: 8px; background: #fff; }
+.metro-time .btn-blue { flex: 1; }
+
+/* 경로 안내 */
+.metro-route-head { display: flex; align-items: baseline; gap: 10px; }
+.metro-route-head strong { font-size: 24px; }
+.metro-progress { height: 6px; margin: 10px 0 12px; border-radius: 3px; background: #eef0f4; overflow: hidden; }
+.metro-progress div { height: 100%; background: #00a84d; transition: width 0.3s; }
+.metro-steps { list-style: none; margin: 0; padding: 0; }
+.metro-step, .metro-step-end, .metro-step-transfer {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 4px; font-size: 14px;
+}
+.metro-step { border-radius: 8px; cursor: pointer; }
+.metro-step:hover { background: #f4f6f9; }
+.metro-step-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.metro-step.done .metro-step-title { color: #9aa3af; text-decoration: line-through; }
+.metro-step.now { background: #ecfdf3; outline: 2px solid #00a84d; }
+.metro-step-end { font-weight: 800; color: #374151; }
+.metro-step-transfer { padding-left: 38px; font-size: 12px; font-weight: 700; color: #b45309; }
+.metro-arrive { margin: 10px 0 !important; padding: 10px; border-radius: 10px; background: #ecfdf3; color: #067647; font-weight: 800; text-align: center; }
+.metro-wide { width: 100%; margin-top: 10px; padding: 12px; font-size: 15px; }
+
+/* 접었다 펴는 칸 (날씨·운세·종목) */
+.metro-fold { background: #fff; border: 1px solid #e3e7ee; border-radius: 14px; overflow: hidden; }
+.metro-fold summary { padding: 13px 16px; font-weight: 800; cursor: pointer; list-style: none; }
+.metro-fold summary::-webkit-details-marker { display: none; }
+.metro-fold summary::after { content: "▾"; float: right; color: #9aa3af; }
+.metro-fold[open] summary::after { content: "▴"; }
+.metro-fold .box { margin: 0; border: none; border-top: 1px solid #eef0f4; border-radius: 0; box-shadow: none; }
+
+/* ---------- 오른쪽: 노선도 ---------- */
+.metro-main { min-width: 0; }
+.metro-legend {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin-bottom: 10px;
+  background: #fff; border: 1px solid #e3e7ee; border-radius: 14px;
+}
+.metro-legend-lines { display: flex; gap: 6px; flex: 1; overflow-x: auto; scrollbar-width: thin; }
+.metro-chip {
+  flex: none; display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px 5px 6px; border: 1px solid #e3e7ee; border-radius: 999px;
+  background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.metro-chip:first-child { padding-left: 12px; }
+.metro-chip small { color: #9aa3af; font-weight: 600; }
+.metro-chip.on { border-color: #111827; box-shadow: 0 0 0 1px #111827; }
+.metro-chip-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: 24px; height: 24px; padding: 0 4px; border-radius: 999px;
+  color: #fff; font-size: 12px; font-weight: 800;
+}
+.metro-edit-btn {
+  flex: none; padding: 8px 14px; border: none; border-radius: 999px;
+  background: #00a84d; color: #fff; font-weight: 800; cursor: pointer;
+}
+
+.metro-map-wrap {
+  position: relative;
+  height: calc(100vh - 235px);
+  min-height: 620px;
+  background: #fbfbf8;
+  border: 1px solid #e3e7ee;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.metro-map { width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; }
+.metro-map:active { cursor: grabbing; }
+.metro-help { margin: 8px 4px 0; color: #6b7280; font-size: 13px; }
+
+/* SVG 안 모양들 */
+.metro-river { fill: none; stroke: #e3eefc; stroke-width: 34; stroke-linecap: round; }
+.metro-line { fill: none; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.2s; }
+.metro-route { fill: none; stroke: #111827; stroke-width: 5; stroke-dasharray: 10 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; animation: metro-dash 1.2s linear infinite; }
+@keyframes metro-dash { to { stroke-dashoffset: -36; } }
+.dim { opacity: 0.12; }
+
+.metro-station { cursor: pointer; transition: opacity 0.2s; }
+.metro-station:hover circle, .metro-station:hover rect { filter: brightness(0.92); }
+.metro-station:hover .metro-label { font-size: calc(var(--label-size, 24px) * 1.15); fill: #1d4ed8; }   /* 마우스 올리면 이름 크게 */
+.metro-transfer { fill: #fff; stroke: #1f2937; stroke-width: 3; }
+.metro-transfer-mark { font-size: 17px; font-weight: 900; text-anchor: middle; fill: #1f2937; }
+.metro-label {
+  font-size: var(--label-size, 24px); font-weight: 800; fill: #1f2937; letter-spacing: -0.5px;
+  paint-order: stroke; stroke: #fbfbf8; stroke-width: 5px; stroke-linejoin: round;
+  transition: font-size 0.15s;
+}
+.metro-station.read .metro-label { fill: #9aa3af; }
+.metro-route-glow { fill: rgba(250, 204, 21, 0.45); }
+.metro-route-stop { fill: #111827; stroke: #fff; stroke-width: 3; }
+.metro-route-no { fill: #fff; font-size: 15px; font-weight: 800; text-anchor: middle; }
+.metro-new { fill: #ef4444; font-size: 14px; font-weight: 900; }
+.metro-train { font-size: 30px; text-anchor: middle; animation: metro-bob 1.2s ease-in-out infinite; }
+@keyframes metro-bob { 50% { transform: translateY(-4px); } }
+
+.metro-terminal-no { fill: #fff; font-size: 18px; font-weight: 900; text-anchor: middle; }
+.metro-terminal-name {
+  font-size: calc(var(--label-size, 24px) * 1.05); font-weight: 900; text-anchor: middle; fill: #111827;
+  paint-order: stroke; stroke: #fbfbf8; stroke-width: 4px;
+}
+.metro-loop-name { font-size: 32px; font-weight: 900; text-anchor: middle; fill: #00a84d; }
+.metro-loop-sub { font-size: 16px; font-weight: 600; text-anchor: middle; fill: #6b7280; }
+.metro-hot-name { font-size: 20px; font-weight: 900; fill: #d6336c; }
+
+/* 확대·축소 버튼 */
+.metro-zoom { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+.metro-zoom button {
+  width: 40px; height: 40px; border: 1px solid #e3e7ee; border-radius: 10px;
+  background: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* 역 카드 */
+.metro-station-card {
+  position: absolute; top: 14px; right: 14px;
+  width: 340px; max-height: calc(100% - 28px); overflow-y: auto;
+  padding: 18px; border-radius: 16px; background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+.metro-station-card h3 { margin: 10px 0 8px; font-size: 18px; line-height: 1.4; }
+.metro-card-close { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border: none; border-radius: 50%; background: #f1f3f6; cursor: pointer; }
+.metro-card-lines { display: flex; align-items: center; gap: 6px; padding-right: 34px; }
+.metro-card-summary { margin: 0 0 10px; color: #374151; line-height: 1.6; font-size: 14px; }
+.metro-card-transfer { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: #fff7ed; color: #b45309; font-size: 13px; font-weight: 800; }
+.metro-card-transfer.one { background: #f1f5ff; color: #1d4ed8; }
+.metro-card-buttons { display: flex; gap: 8px; margin-top: 12px; }
+.metro-card-buttons button { flex: 1; }
+.metro-new-badge { padding: 1px 6px; border-radius: 4px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 800; }
+
+.metro-map-empty {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; color: #6b7280; text-align: center;
+}
+.metro-map-empty strong { font-size: 20px; color: #111827; }
+
+/* ---------- 내 노선 편집 창 ---------- */
+.metro-overlay {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(15, 23, 42, 0.55);
+}
+.metro-overlay[hidden] { display: none; }
+.metro-picker {
+  width: min(760px, 100%); max-height: 90vh; overflow-y: auto;
+  padding: 24px; border-radius: 18px; background: #fff;
+}
+.metro-picker-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.metro-picker-head h2 { margin: 0 0 4px; font-size: 22px; }
+.metro-picker-count { font-size: 22px; color: #00a84d; }
+.metro-picker-chosen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 16px 0; }
+.metro-picker-line {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  padding: 6px 8px; border: 3px solid; border-radius: 999px;
+  font-size: 13px; font-weight: 800; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.metro-picker-line b {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 12px;
+}
+.metro-picker-line.empty { border: 2px dashed #d6dbe3; color: #9aa3af; }
+.metro-picker-line.empty b { background: #d6dbe3; }
+.metro-picker-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.metro-tag { padding: 8px 14px; border: 1px solid #d6dbe3; border-radius: 999px; background: #fff; font-weight: 700; cursor: pointer; }
+.metro-tag:hover { border-color: #00a84d; }
+.metro-tag.on { background: #00a84d; border-color: #00a84d; color: #fff; }
+.metro-picker-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+
+/* ---------- 도구 줄: 역 검색 / 다음 열차 ---------- */
+.metro-toolbar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+}
+.metro-search {
+  flex: 1; display: flex; align-items: center; gap: 8px;
+  padding: 6px 6px 6px 14px; background: #fff;
+  border: 2px solid #e3e7ee; border-radius: 999px;
+}
+.metro-search:focus-within { border-color: #374151; }
+.metro-search input { flex: 1; border: none; outline: none; font-size: 15px; background: transparent; }
+.metro-search-btn {
+  padding: 8px 18px; border: none; border-radius: 999px;
+  background: #374151; color: #fff; font-weight: 800; cursor: pointer;
+}
+.metro-search-clear { border: none; background: none; color: #9aa3af; font-size: 16px; cursor: pointer; }
+.metro-train-box { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.metro-train-info { font-size: 13px; color: #4b5563; }
+.metro-next-btn {
+  padding: 10px 16px; border: none; border-radius: 999px;
+  background: #00a84d; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.metro-next-btn:disabled { background: #cbd5e1; cursor: default; }
+.metro-small-btn {
+  padding: 9px 12px; border: 1px solid #e3e7ee; border-radius: 999px;
+  background: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+/* 잠깐 떴다 사라지는 알림 (지도를 밀지 않게 화면 위에 띄움) */
+.metro-toolbar-message {
+  position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 50;
+  margin: 0; padding: 10px 20px; border-radius: 999px;
+  background: #111827; color: #fff; font-size: 14px; font-weight: 700;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+}
+
+/* 노선 번호(종점)·검색선 이름도 누를 수 있게 */
+.metro-terminal, .metro-hot-name { cursor: pointer; }
+
+/* 역 카드의 통과 버튼 */
+.metro-skip-btn {
+  width: 100%; margin-top: 10px; padding: 9px; border: 1px dashed #d1d5db; border-radius: 10px;
+  background: #fff; color: #6b7280; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.metro-skip-btn:hover { border-color: #ef4444; color: #ef4444; }
+
+/* ---------- 노선 전체 시간표 (지도 왼쪽에 열림) ---------- */
+.metro-timetable {
+  position: absolute; top: 14px; left: 14px; bottom: 14px;
+  width: 380px; overflow-y: auto; padding: 16px;
+  border-radius: 16px; background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+.metro-tt-head { position: relative; display: flex; align-items: flex-start; gap: 10px; padding-right: 30px; }
+.metro-tt-head strong { font-size: 18px; }
+.metro-tt-head p { margin: 4px 0 0; }
+.metro-tt-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.metro-tt-item {
+  display: flex; gap: 10px; padding: 10px 6px;
+  border-bottom: 1px solid #f1f3f6; cursor: pointer;
+}
+.metro-tt-item:hover { background: #f8fafc; }
+.metro-tt-no {
+  flex: none; width: 28px; height: 28px; border: 3px solid; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; background: #fff;
+}
+.metro-tt-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.metro-tt-title {
+  font-size: 15px; font-weight: 700; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.metro-tt-item.read .metro-tt-title { color: #9aa3af; }
+.metro-tt-empty { margin: 24px 0; color: #6b7280; text-align: center; }
+.metro-tt-pages { display: flex; justify-content: center; gap: 4px; margin-top: 14px; }
+.metro-tt-pages button {
+  min-width: 34px; padding: 6px 8px; border: 1px solid #e3e7ee; border-radius: 8px;
+  background: #fff; font-weight: 700; cursor: pointer;
+}
+.metro-tt-pages button.on { background: #111827; border-color: #111827; color: #fff; }
+.metro-tt-pages button:disabled { opacity: 0.4; cursor: default; }
+
+.metro-zoom .metro-font-btn { font-size: 14px; font-weight: 900; }
+
+/* 기사가 아직 없는 노선: 흐린 점선 */
+.metro-line.empty { stroke-dasharray: 4 14; opacity: 0.55; }
+.metro-terminal-empty { font-size: 15px; font-weight: 700; text-anchor: middle; fill: #9aa3af; }

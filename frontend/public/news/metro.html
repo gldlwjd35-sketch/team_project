@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyNews 노선도 - 나만의 출근 뉴스 노선</title>
+  <!-- style.css: 팀 공통 디자인(메뉴, 날씨, 운세, 종목 칸) / metro.css: 노선도 화면 전용 -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="metro.css" />
+</head>
+<body class="metro-body">
+
+  <!-- ===================== 1. 맨 위 메뉴 ===================== -->
+  <header class="navbar">
+    <div class="nav-box">
+      <a href="metro.html" class="logo">MyNews <span class="metro-logo-sub">노선도</span></a>
+      <nav class="menu">
+        <a href="metro.html" class="menu-link active">🚇 노선도</a>
+        <a href="index.html?view=list" class="menu-link">목록으로 보기</a>
+        <span id="userName"></span>
+        <a href="/?page=admin" id="menuAdmin" class="menu-link" hidden>관리자</a>
+        <a href="/" id="menuLogin" class="menu-link">로그아웃</a>
+      </nav>
+    </div>
+  </header>
+
+  <p id="statusText" class="metro-status" role="status"></p>
+
+  <main id="protectedMain" class="metro-layout" hidden>
+
+    <!-- ===================== 2. 왼쪽 서랍 (평소엔 접혀 있고 🧭 버튼으로 열림 → 지도를 화면 가득) ===================== -->
+    <aside class="metro-panel" id="sidePanel">
+      <div class="metro-panel-head">
+        <strong>🧭 경로 · 날씨 · 운세 · 종목</strong>
+        <button type="button" id="panelClose" class="metro-card-close" title="닫기">✕</button>
+      </div>
+
+      <!-- 2-1. 출근 경로 찾기 -->
+      <section class="metro-card">
+        <div class="metro-modes" id="modeBox"></div>
+
+        <div class="metro-trip">
+          <span class="metro-trip-dot start"></span>
+          <input id="tripFrom" class="metro-input" placeholder="출발 (예: 우리집)" />
+          <span class="metro-trip-dot end"></span>
+          <input id="tripTo" class="metro-input" placeholder="도착 (예: 회사)" />
+        </div>
+
+        <div class="metro-time">
+          <label for="tripMinutes">이동 시간</label>
+          <select id="tripMinutes">
+            <option value="5">5분</option>
+            <option value="10">10분</option>
+            <option value="15">15분</option>
+            <option value="20">20분</option>
+            <option value="30">30분</option>
+            <option value="45">45분</option>
+          </select>
+          <button id="routeBtn" class="btn-blue" type="button">맞춤 경로 찾기</button>
+        </div>
+      </section>
+
+      <!-- 2-2. 경로 안내 (경로를 찾으면 채워짐) -->
+      <section class="metro-card" id="routeCard">
+        <p class="sub-text">이동 시간을 고르고 <b>맞춤 경로 찾기</b>를 누르면, 내 관심 노선을 따라 그 시간 안에 읽을 기사 경로를 안내해 드려요.</p>
+      </section>
+
+      <!-- 2-3. 날씨 (weather.js가 채움) -->
+      <details class="metro-fold" open>
+        <summary>🌤️ 날씨 <span id="weatherCity" class="sub-text"></span></summary>
+        <section class="box extra-panel" id="weatherPanel">
+          <div id="weatherNow" class="weather-now"></div>
+          <div id="weatherChart" class="weather-chart"></div>
+          <p class="weather-label">내일 <span id="weatherTomorrowDate"></span></p>
+          <div id="weatherTomorrow" class="weather-tomorrow"></div>
+          <p id="weatherMessage" class="sub-text" role="status"></p>
+        </section>
+      </details>
+
+      <!-- 2-4. 오늘의 운세 (extras.js가 채움) -->
+      <details class="metro-fold">
+        <summary>🔮 오늘의 별자리 운세</summary>
+        <section class="box extra-panel" id="fortunePanel">
+          <div class="extra-head"><span></span><button id="zodiacChange" class="link-btn" type="button" hidden>별자리 변경</button></div>
+          <div id="zodiacPicker" hidden>
+            <label for="zodiacSelect" class="sub-text">내 별자리를 골라주세요.</label>
+            <select id="zodiacSelect"></select>
+          </div>
+          <p id="zodiacName" class="fortune-sign" hidden></p>
+          <p id="fortuneText" class="fortune-text"></p>
+          <p id="fortuneMessage" class="sub-text" role="status"></p>
+        </section>
+      </details>
+
+      <!-- 2-5. 관심 종목 (extras.js가 채움) -->
+      <details class="metro-fold">
+        <summary>📈 관심 종목 <span id="stockCount" class="sub-text">0/5</span></summary>
+        <section class="box extra-panel">
+          <div class="extra-head"><span></span><button id="stockRefresh" class="btn-gray">새로고침</button></div>
+          <ul id="stockList" class="extra-list"></ul>
+          <form id="stockSearch" class="extra-search"><input id="stockQuery" placeholder="종목명 또는 코드" required /><button class="btn-blue">검색</button></form>
+          <div id="stockResults" hidden><select id="stockSelect"></select><button id="stockAdd" class="btn-blue">등록</button></div>
+          <p id="stockMessage" class="sub-text" role="status"></p>
+        </section>
+      </details>
+    </aside>
+
+    <!-- ===================== 3. 오른쪽: 노선도 ===================== -->
+    <section class="metro-main">
+
+      <!-- 기사 수집 중 광고 (extras.js가 보여주고 숨김) -->
+      <section id="crawlAd" class="box extra-ad" hidden><div id="crawlAdContent"></div><span class="ad-label">광고</span><h2>새 기사를 모으고 있어요</h2><p class="sub-text">수집 중에도 노선도를 볼 수 있습니다.</p><button id="crawlSkip" class="btn-gray">기다리지 않고 보기</button></section>
+
+      <!-- 3-0. 도구 줄: 역 검색 / 다음 열차 / 통과 취소 -->
+      <div class="metro-toolbar">
+        <button type="button" id="panelBtn" class="metro-panel-btn">🧭 경로·날씨</button>
+        <form id="searchForm" class="metro-search">
+          <span>🔍</span>
+          <input id="searchInput" type="text" placeholder="역 검색 — 키워드로 기사 찾기 (예: 반도체, 환율)" autocomplete="off" />
+          <button type="button" id="searchClear" class="metro-search-clear" title="검색 지우기" hidden>✕</button>
+          <button type="submit" class="metro-search-btn">검색</button>
+        </form>
+        <div class="metro-train-box">
+          <span id="trainInfo" class="metro-train-info"></span>
+          <button type="button" id="firstTrainBtn" class="metro-small-btn" hidden>⏮ 첫차</button>
+          <button type="button" id="nextTrainBtn" class="metro-next-btn">🚇 다음 열차</button>
+          <button type="button" id="unskipBtn" class="metro-small-btn" hidden>↩ 통과 취소</button>
+        </div>
+      </div>
+      <p id="toolbarMessage" class="metro-toolbar-message" hidden></p>
+
+      <!-- 3-1. 노선 목록 (네이버 노선도 위쪽 번호 줄처럼) — 누르면 그 노선 확대 + 시간표 -->
+      <div class="metro-legend">
+        <div id="legendBox" class="metro-legend-lines"></div>
+        <button id="editLinesBtn" class="metro-edit-btn" type="button">＋ 내 노선 편집</button>
+      </div>
+
+      <!-- 3-2. 노선도 그림 -->
+      <div class="metro-map-wrap" id="mapWrap">
+        <svg id="metroMap" class="metro-map" viewBox="0 0 1200 860"></svg>
+
+        <!-- 확대 / 축소 -->
+        <div class="metro-zoom">
+          <button type="button" id="zoomIn" title="확대">＋</button>
+          <button type="button" id="zoomOut" title="축소">－</button>
+          <button type="button" id="zoomReset" title="처음 크기">⟲</button>
+          <button type="button" id="fontUp" class="metro-font-btn" title="글자 크게">가+</button>
+          <button type="button" id="fontDown" class="metro-font-btn" title="글자 작게">가−</button>
+        </div>
+
+        <!-- 노선 전체 시간표 (노선 번호를 누르면 왼쪽에 열림) -->
+        <aside id="timetable" class="metro-timetable" hidden></aside>
+
+        <!-- 역을 누르면 나오는 카드 -->
+        <div id="stationCard" class="metro-station-card" hidden></div>
+
+        <!-- 기사가 없을 때 안내 -->
+        <div id="mapEmpty" class="metro-map-empty" hidden></div>
+      </div>
+      <!-- 광고 (extras.js가 채움) — 지도를 가리지 않게 지도 아래 띠 광고로 -->
+      <section id="sideAd" class="box extra-ad metro-ad-banner" hidden><div id="sideAdContent"></div><span class="ad-label">광고</span></section>
+
+      <p class="metro-help">역을 누르면 기사 요약 · 노선 번호를 누르면 그 노선 전체 시간표 · 지도는 끌어서 이동 · <b>⇄</b> 환승역 = 내 관심 노선 여러 개가 만나는 기사</p>
+    </section>
+  </main>
+
+  <!-- ===================== 4. 내 노선 편집 (관심 태그 고르기) ===================== -->
+  <div id="linePicker" class="metro-overlay" hidden>
+    <div class="metro-picker">
+      <div class="metro-picker-head">
+        <div>
+          <h2>내 노선 만들기</h2>
+          <p class="sub-text">관심 태그를 최대 5개 고르면, 태그 하나가 노선 하나가 돼요.</p>
+        </div>
+        <strong id="pickerCount" class="metro-picker-count">0 / 5</strong>
+      </div>
+      <div id="pickerChosen" class="metro-picker-chosen"></div>
+      <div id="pickerTags" class="metro-picker-tags"></div>
+      <p id="pickerMessage" class="sub-text" role="status"></p>
+      <div class="metro-picker-actions">
+        <button id="pickerCancel" class="btn-gray" type="button">닫기</button>
+        <button id="pickerSave" class="btn-blue" type="button">이 노선으로 운행 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 순서 중요: common.js(공통) → weather.js(날씨) → extras.js(종목·광고·운세) → metro.js(노선도) -->
+  <script src="common.js"></script>
+  <script src="weather.js"></script>
+  <script src="extras.js"></script>
+  <script src="metro.js"></script>
+</body>
+</html>

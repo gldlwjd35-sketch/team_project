@@ -1,0 +1,61 @@
+services:
+  # 데이터베이스
+  db:
+    image: mariadb:11.4
+
+    # DBeaver 접속 설정 (신규)
+    ports:
+      - "127.0.0.1:${DB_EXTERNAL_PORT:-3307}:3306"
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      TZ: Asia/Seoul
+
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # LLM은 기존 경제뉴스 요약/수집을 사용할 때만 실행
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    volumes:
+      - ollama_data:/root/.ollama
+
+  # FastAPI 서버
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      TZ: Asia/Seoul
+    volumes:
+      - ./backend/data:/app/data   # stocks.csv가 여기 저장됨
+      - ./backend/ads:/app/ads     # 광고 이미지를 넣는 폴더
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # React 화면 (nginx)
+  frontend:
+    build: ./frontend
+    ports:
+      - "8081:80"     # 브라우저에서 http://localhost:8081
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
+  ollama_data:

@@ -1,0 +1,6 @@
+__pycache__
+*.pyc
+data/stocks.csv
+ads/*
+!ads/README.txt
+.venv

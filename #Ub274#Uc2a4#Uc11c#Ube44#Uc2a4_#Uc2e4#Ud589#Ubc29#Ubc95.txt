@@ -1,0 +1,152 @@
+﻿개인 맞춤형 뉴스 제공 서비스 - 실행 및 데이터베이스 연결 방법
+================================================================
+기준: personal_report-main + 통합 패치 + 2차 수정 패치
+환경: Windows / VS Code PowerShell / Docker Desktop / DBeaver
+
+1. 실행 준비
+----------------------------------------------------------------
+- Docker Desktop을 실행한다.
+- VS Code에서 personal_report-main 폴더를 열고 PowerShell 터미널을 실행한다.
+- docker-compose.yml, .env, backend, frontend, db 폴더가 있는 위치에서 명령어를 실행한다.
+- 기존 DB를 사용한다면 기존 .env와 Docker Compose 프로젝트 이름 및 볼륨을 유지한다.
+
+2. 데이터베이스 설정 (이미 설정했다면 생략)
+----------------------------------------------------------------
+.env 파일에 아래 설정을 확인한다.
+
+DB_NAME=newsdb
+DB_USER=news
+DB_EXTERNAL_PORT=3308
+COOKIE_SECURE=0
+AUTO_CRAWL_ON_LOGIN=0
+OLLAMA_URL=http://ollama:11434
+LLM_MODEL=exaone3.5:2.4b
+
+DB_ROOT_PASSWORD, DB_PASSWORD, SESSION_SECRET은 기존 값을 유지한다.
+실제 비밀번호와 세션 키는 공유용 문서에 포함하지 않았다.
+처음 실행하는 팀원은 .env.example을 복사하여 .env를 만들고 자신의 설정을 입력한다.
+기존 .env가 있는 경우 덮어쓰지 않는다.
+
+신규 설치 시에만 PowerShell에서 실행:
+if (!(Test-Path .env)) {
+    Copy-Item .env.example .env
+    $secret = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
+    (Get-Content .env) -replace '^SESSION_SECRET=.*', "SESSION_SECRET=$secret" | Set-Content -Encoding utf8 .env
+}
+
+신규 설치의 경우 위 DB_EXTERNAL_PORT 등의 설정도 확인하여 추가한다.
+
+docker-compose.yml의 services 아래 db 항목에 다음 포트 설정이 있어야 DBeaver에서 접속할 수 있다.
+
+    ports:
+      - "127.0.0.1:${DB_EXTERNAL_PORT:-3308}:3306"
+
+이미 ports 설정이 있으면 중복 추가하지 않는다.
+FastAPI 내부 연결 주소는 DB_HOST=db, DB_PORT=3306을 유지한다.
+3308은 Windows에서 DBeaver로 접속할 외부 포트이며 DB 내부 포트는 3306이다.
+
+3. 전체 프로젝트 실행
+----------------------------------------------------------------
+최초 실행 또는 코드 수정 후:
+    docker compose up -d --build
+
+기존 빌드로 다시 실행할 때:
+    docker compose up -d
+
+실행 상태 확인:
+    docker compose ps
+
+정상 상태: db(healthy), backend 및 frontend가 실행 중(Up/Running).
+기본 실행은 MariaDB, FastAPI, React/Nginx 3개 서비스이며 Ollama는 선택 사항이다.
+최초 DB 볼륨 생성 시 db/init.sql로 초기 테이블과 테스트 계정을 생성한다.
+기존 DB는 다시 만들 필요가 없으며, 기존 볼륨에 init.sql이 매번 실행되지는 않는다.
+
+4. 웹사이트 접속 및 확인
+----------------------------------------------------------------
+메인 웹사이트: http://localhost:8081
+관리자 페이지: http://localhost:8081/?page=admin
+FastAPI Swagger: http://localhost:8081/docs
+
+로그인 후 뉴스 메인 페이지로 이동한다.
+관리자 계정으로 로그인하면 관리자 페이지에서 회원 및 기사 정보를 관리할 수 있다.
+새 DB의 초기 개발용 계정은 admin / admin1234 (관리자), user1 / user1234 (일반 회원)이다.
+기존 DB에서는 기존 계정을 사용하며, 실제 배포 전 초기 비밀번호를 변경한다.
+샘플 기사 삭제가 적용된 상태이므로 실제 뉴스 수집 전에는 기사 목록이 비어 있을 수 있다.
+
+5. DBeaver 데이터베이스 연결
+----------------------------------------------------------------
+DBeaver에서 새 연결 -> MariaDB 선택 -> 아래 항목 입력 -> Test Connection -> Finish.
+
+Server Host : 127.0.0.1
+Port        : 3308
+Database    : newsdb
+Username    : news
+Password    : 현재 .env의 DB_PASSWORD 값
+
+기존 연결이 정상이라면 다시 만들 필요가 없다.
+3308은 앞서 포트 충돌을 해결하기 위해 선택한 값이다. 실제 변경한 포트가 다르면 그 값을 사용한다.
+확인 명령어:
+    docker compose port db 3306
+
+SQL 편집기에서 실행:
+    USE newsdb;
+    SHOW TABLES;
+    SELECT * FROM users;
+    SELECT * FROM articles;
+    SELECT * FROM user_keywords;
+    SELECT * FROM user_scraps;
+    SELECT * FROM user_stocks;
+    SELECT * FROM tags;
+
+웹사이트 회원가입/수정 후 SQL을 다시 실행하면 같은 DB에 반영되었는지 확인할 수 있다.
+회원 정보 및 비밀번호 해시는 외부로 공유하지 않는다.
+
+DBeaver 없이 Docker 터미널에서 확인하는 방법:
+    docker compose exec db mariadb -u news -p newsdb
+비밀번호 입력 후 SHOW TABLES; 실행. 종료는 exit;
+
+6. 선택 기능: AI 요약 및 기사 수집, 주식 검색
+----------------------------------------------------------------
+Ollama까지 실행할 경우:
+    docker compose --profile llm up -d --build
+
+모델 최초 다운로드:
+    docker compose exec ollama ollama pull exaone3.5:2.4b
+
+주식 종목 데이터가 없을 경우:
+    docker compose exec backend python make_stock_csv.py
+
+관리자 페이지에서 경제뉴스 수집 시작 버튼을 사용한다.
+자동 기사 수집이 필요한 경우 .env의 AUTO_CRAWL_ON_LOGIN=1 설정 후
+    docker compose --profile llm up -d --build
+기본값은 0(비활성)이다. 모델을 먼저 준비해야 한다.
+실제 뉴스/주식 시세는 외부 서비스 연결이 필요하며, 정치·사회·문화 수집기는 팀원 코드 연동이 필요하다.
+
+7. 종료 및 오류 확인
+----------------------------------------------------------------
+정상 종료 (DB 데이터 유지):
+    docker compose down
+
+서버 상태 및 로그 확인:
+    docker compose ps -a
+    docker compose logs --tail=100 db
+    docker compose logs --tail=100 backend
+    docker compose logs --tail=100 frontend
+
+3307 또는 3308 포트 충돌 시:
+    docker ps --filter "publish=3308"
+사용 중이지 않은 외부 포트를 .env의 DB_EXTERNAL_PORT에 지정하고 DBeaver 포트도 동일하게 변경한다.
+    docker compose up -d
+
+DB 접속 오류 시 기존 볼륨을 생성할 때 사용한 비밀번호와 .env 설정이 일치하는지 확인한다.
+.env의 비밀번호만 수정해도 기존 MariaDB 계정의 비밀번호가 자동 변경되는 것은 아니다.
+
+8. 주의사항
+----------------------------------------------------------------
+- docker compose down -v 는 DB 볼륨을 삭제하므로 실행하지 않는다.
+- DB 데이터는 Docker의 db_data 볼륨에 저장된다.
+- 기존 데이터가 있다면 DB 백업 후 중요한 설정을 변경한다.
+- .env는 GitHub나 팀원 공유 파일에 포함하지 않고 .env.example만 공유한다.
+- 실서비스 배포 시 기본 계정/DB 비밀번호/세션 키를 교체하고 HTTPS 및 COOKIE_SECURE=1 등 보안 설정을 적용한다.
+
+참고: 본 문서는 제공된 통합본과 2차 패치 README, 기존 .env 및 이후 대화의 포트 변경 안내를 기준으로 작성하였다. 사용자 PC의 최종 수정 파일 및 실행 상태를 직접 확인한 것은 아니므로 실제 포트는 docker compose port db 3306으로 확인한다.

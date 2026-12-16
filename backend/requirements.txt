@@ -1,0 +1,11 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+PyMySQL==1.1.1
+itsdangerous==2.2.0
+requests==2.32.3
+beautifulsoup4==4.13.4
+lxml==5.4.0
+pandas==2.2.3
+openai==1.82.0
+tzdata==2025.2
+finance-datareader
